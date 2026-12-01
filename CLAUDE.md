@@ -42,7 +42,7 @@ the features, shortcuts and file layout.
   the app switcher and the app can't receive it; the user was told this.
 - Word wrap (0.23.0): View → Word Wrap (Alt+Z), `settings.wordWrap` (null = per-language `LanguageInfo.wrap`; first toggle
   flips what the active tab shows, then it is global). CodeEditor reconfigures a Compartment live (no remount).
-  The menu accelerator alone did not fire on a Norwegian Mac (⌥Z types Ω): keymap.ts also handles e.code KeyZ (0.23.1).
+  The menu accelerator alone did not fire on a Norwegian Mac (⌥Z types Ω): keymap.ts also handles e.code KeyZ (0.23.1). VERIFIED by the user (2026-12-01).
 - Light/dark theme follows the OS, with a manual override under View → Theme.
 - Git: remote is git.1011.no (Forgejo), **always push over HTTPS**. Commit and push after each
   major change. Commit messages end with a Co-Authored-By line for Claude.
