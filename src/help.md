@@ -154,3 +154,5 @@ Select a rectangle of text across several lines, for example one column of a CSV
 ## Appearance
 
 The theme follows the system; choose Light or Dark under **View → Theme**.
+
+**View → Word Wrap** (⌥Z · Alt+Z) turns line wrapping on or off. Off, long lines run on to the right and the document scrolls sideways; on, they wrap at the window edge. Until you change it, text and Markdown files wrap and code doesn't; after that, your choice applies to every file. Formatted Markdown and the HTML preview always wrap.

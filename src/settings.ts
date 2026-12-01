@@ -11,6 +11,8 @@ interface SettingsData {
   theme: ThemePref;
   /** Fixed formatting bar under the tabs (greyed out unless a Markdown document is in formatted view). */
   formatBar: boolean;
+  /** Wrap long lines in the text editors (View → Word Wrap). null = each file type's default (prose wraps, code doesn't). */
+  wordWrap: boolean | null;
   /** File tree of the open git repository. */
   sidebar: boolean;
   /** Saving a file in the open repository commits and pushes it. */
@@ -37,6 +39,7 @@ type GitPrefs = Pick<SettingsData, "sidebar" | "autoCommit" | "repos" | "folders
 interface Settings extends SettingsData {
   setTheme: (t: ThemePref) => void;
   toggleFormatBar: () => void;
+  setWordWrap: (on: boolean) => void;
   update: (patch: Partial<GitPrefs>) => void;
 }
 
@@ -47,6 +50,7 @@ const persist = (s: SettingsData) =>
       JSON.stringify({
         theme: s.theme,
         showFormatBar: s.formatBar,
+        wordWrap: s.wordWrap,
         sidebar: s.sidebar,
         autoCommit: s.autoCommit,
         repos: s.repos,
@@ -64,6 +68,7 @@ const persist = (s: SettingsData) =>
 export const useSettings = create<Settings>((set, get) => ({
   theme: "system",
   formatBar: true,
+  wordWrap: null,
   sidebar: true,
   autoCommit: true,
   repos: [],
@@ -83,6 +88,10 @@ export const useSettings = create<Settings>((set, get) => ({
     set({ formatBar: !get().formatBar });
     persist(get());
   },
+  setWordWrap: (wordWrap) => {
+    set({ wordWrap });
+    persist(get());
+  },
   update: (patch) => {
     set(patch);
     persist(get());
@@ -92,9 +101,10 @@ export const useSettings = create<Settings>((set, get) => ({
 export async function loadSettings() {
   try {
     const raw = await backend.loadState("settings");
-    const data: Partial<GitPrefs> & { theme?: ThemePref; showFormatBar?: boolean; repoRoot?: string | null; folderRoot?: string | null } = raw ? JSON.parse(raw) : {};
+    const data: Partial<GitPrefs> & { theme?: ThemePref; showFormatBar?: boolean; wordWrap?: boolean | null; repoRoot?: string | null; folderRoot?: string | null } = raw ? JSON.parse(raw) : {};
     useSettings.setState({
       formatBar: data.showFormatBar ?? true,
+      wordWrap: typeof data.wordWrap === "boolean" ? data.wordWrap : null,
       sidebar: data.sidebar ?? true,
       autoCommit: data.autoCommit ?? true,
       // Before 0.21.0 there was one of each (repoRoot, folderRoot).

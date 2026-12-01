@@ -519,6 +519,7 @@ fn build_menu(app: &AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
         true,
         &[
             &item("toggle_source", "Toggle Source View", Some("CmdOrCtrl+/"))?,
+            &item("toggle_word_wrap", "Word Wrap (On/Off)", Some("Alt+Z"))?,
             &item("toggle_format_bar", "Show/Hide Formatting Bar", None)?,
             &item("close_split", "Close Split View", None)?,
             &item("toggle_sidebar", "Show/Hide Sidebar", Some("CmdOrCtrl+Shift+E"))?,

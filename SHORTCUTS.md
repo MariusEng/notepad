@@ -32,6 +32,7 @@ Every shortcut in Notepad. On macOS, ⌘ is Command, ⌥ is Option, ⇧ is Shift
 | HTML: preview ⇄ source | ⌘/ | Ctrl+/ |
 | JSON, XML: source ⇄ tree view | ⌘/ | Ctrl+/ |
 | Format Document (pretty-print) | ⇧⌥F | Shift+Alt+F |
+| Word wrap on / off | ⌥Z | Alt+Z |
 
 ## SQLite databases
 

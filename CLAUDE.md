@@ -40,6 +40,8 @@ the features, shortcuts and file layout.
 - Hot exit: closing the app never prompts; tabs and unsaved edits are restored on launch.
 - Tab switching is Ctrl+Tab on all platforms. The user asked for Cmd+Tab, but macOS reserves it for
   the app switcher and the app can't receive it; the user was told this.
+- Word wrap (0.23.0): View → Word Wrap (Alt+Z), `settings.wordWrap` (null = per-language `LanguageInfo.wrap`; first toggle
+  flips what the active tab shows, then it is global). CodeEditor reconfigures a Compartment live (no remount).
 - Light/dark theme follows the OS, with a manual override under View → Theme.
 - Git: remote is git.1011.no (Forgejo), **always push over HTTPS**. Commit and push after each
   major change. Commit messages end with a Co-Authored-By line for Claude.

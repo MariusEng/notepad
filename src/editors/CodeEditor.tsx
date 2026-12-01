@@ -22,6 +22,7 @@ import { setValidation } from "./validation";
 import { columnSelection } from "./blockSelect";
 import { macroRecorder } from "./macro";
 import { useTabs, type Tab } from "../tabs/store";
+import { useSettings } from "../settings";
 
 function selectColumnNotify(view: EditorView): boolean {
   const r = selectColumn(view);
@@ -39,6 +40,8 @@ export function CodeEditor({ tab }: { tab: Tab }) {
     const lang = LANGUAGES[tab.language];
     const language = new Compartment();
     const lint = new Compartment();
+    const wrapping = new Compartment();
+    const wrapFor = (on: boolean | null) => ((on ?? lang.wrap) ? EditorView.lineWrapping : []);
     let scrollTimer: ReturnType<typeof setTimeout> | undefined;
     // Copying a big document into the store on every keystroke would be slow; do it when typing pauses
     // (and whenever something needs the text: see flushEdits).
@@ -84,7 +87,7 @@ export function CodeEditor({ tab }: { tab: Tab }) {
         // Ctrl+Space selects the column in CSV and log files (Excel's shortcut, on macOS too).
         keymap.of([{ key: "Ctrl-Space", run: (v) => selectColumnNotify(v) }]),
         keymap.of([...defaultKeymap, ...searchKeymap, ...historyKeymap, ...foldKeymap, indentWithTab]),
-        lang.wrap ? EditorView.lineWrapping : [],
+        wrapping.of(wrapFor(useSettings.getState().wordWrap)),
         cmTheme,
         cmHighlight,
         language.of([]),
@@ -126,6 +129,10 @@ export function CodeEditor({ tab }: { tab: Tab }) {
 
     view = new EditorView({ state, parent: host.current! });
     reportStatus(view.state);
+    // View → Word Wrap applies to open editors at once (no remount, so cursor and history stay).
+    const unwatchWrap = useSettings.subscribe((s, prev) => {
+      if (s.wordWrap !== prev.wordWrap) view.dispatch({ effects: wrapping.reconfigure(wrapFor(s.wordWrap)) });
+    });
 
     // Restore scroll after layout, and load the language grammar lazily.
     requestAnimationFrame(() => {
@@ -197,6 +204,7 @@ export function CodeEditor({ tab }: { tab: Tab }) {
 
     return () => {
       cancelled = true;
+      unwatchWrap();
       clearTimeout(scrollTimer);
       flush();
       unregister();

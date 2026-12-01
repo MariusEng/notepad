@@ -22,6 +22,7 @@ hour), tested by its CI, merged there, and then show up here as merged. GitHub's
   A fixed formatting bar sits under the tabs (hide it under **View → Show/Hide Formatting Bar**);
   it is greyed out for non-Markdown files and in the Markdown source view.
   **⌘/** (Ctrl+/) toggles the raw Markdown source.
+- **Word wrap on/off**: View → Word Wrap (⌥Z / Alt+Z); off, long lines scroll sideways.
 - **HTML** opens in a sandboxed preview (no scripts); **⌘/** switches to the source and back.
 - **Syntax highlighting** for JavaScript, HTML, PowerShell, Perl, shell, batch (`.bat`/`.cmd`), INI, YAML, JSON, XML,
   SQL (ANSI, PostgreSQL, T-SQL), Markdown and plain text. For `.sql` files the dialect is guessed

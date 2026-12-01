@@ -2,6 +2,10 @@
 
 The main changes in each version, newest first.
 
+## 0.23.0 — 2026-12-01
+
+- **View → Word Wrap** (⌥Z / Alt+Z) turns line wrapping on or off for all text editors. Off, long lines continue to the right and the document scrolls sideways. Formatted Markdown always wraps.
+
 ## 0.22.0 — 2026-11-25
 
 - `notepad --preview file` opens a file in the preview tab (italic title), which the next preview replaces. Made for other programs, such as file managers. On macOS, run **Install Command Line Tool…** again to use it from a terminal.

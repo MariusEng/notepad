@@ -41,6 +41,7 @@ import { activeEditor } from "./editors/handle";
 import { startUnloading } from "./tabs/unload";
 import { backend, type OpenRequest } from "./lib/backend";
 import { useTabs } from "./tabs/store";
+import { LANGUAGES } from "./editors/languages";
 import {
   checkExternalChanges,
   loadRestoredBigFiles,
@@ -104,7 +105,18 @@ const MENU: Record<string, () => unknown> = {
   theme_light: () => useSettings.getState().setTheme("light"),
   theme_dark: () => useSettings.getState().setTheme("dark"),
   toggle_format_bar: () => useSettings.getState().toggleFormatBar(),
+  toggle_word_wrap: toggleWordWrap,
 };
+
+/** View → Word Wrap: flips what the active tab shows now (its type's default until the first toggle) and applies
+ *  that to every text editor. Formatted Markdown and HTML preview always wrap. */
+function toggleWordWrap() {
+  const { tabs, activeId, notify } = useTabs.getState();
+  const tab = tabs.find((t) => t.id === activeId);
+  const current = useSettings.getState().wordWrap ?? (tab ? LANGUAGES[tab.language]?.wrap : true) ?? true;
+  useSettings.getState().setWordWrap(!current);
+  notify(current ? "Word wrap off: long lines scroll sideways." : "Word wrap on: long lines wrap at the window edge.");
+}
 
 /** Commands whose shortcut may arrive twice on Windows: as a menu accelerator and through the page's key handler
  *  (see keymap.ts). A repeat within 400 ms counts once. Other commands (e.g. Find Next held down) aren't limited. */
