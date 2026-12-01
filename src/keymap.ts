@@ -7,7 +7,8 @@ import { useTabs } from "./tabs/store";
  *
  * Exception: on Windows/Linux, Ctrl+N and Ctrl+Shift+N are also handled here. WebView2 treats them as browser
  * shortcuts (new window), so the menu accelerator may never fire. `runMenu` ignores a repeat of the same command
- * within a moment, so a press that reaches both paths still opens one tab.
+ * within a moment, so a press that reaches both paths still opens one tab. Word Wrap (⌥Z / Alt+Z) likewise: on macOS
+ * layouts where Option+Z types a character, the menu's key equivalent doesn't fire.
  *
  * Note: Cmd+Tab (macOS) and Alt+Tab (Windows/Linux) belong to the OS app switcher
  * and never reach the app, so Ctrl+Tab is used on every platform.
@@ -28,6 +29,8 @@ export function installKeymap(runMenu: (id: string) => void) {
       cycle(e.key === "PageDown" ? 1 : -1); // Ctrl+PgDn / Ctrl+PgUp (Windows/Linux convention)
     } else if (!isMac && e.ctrlKey && !e.altKey && !e.metaKey && e.code === "KeyN") {
       runMenu(e.shiftKey ? "new_of_type" : "new"); // Ctrl+N / Ctrl+Shift+N
+    } else if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.code === "KeyZ") {
+      runMenu("toggle_word_wrap"); // ⌥Z / Alt+Z (physical key: on e.g. a Norwegian Mac ⌥Z types Ω and the menu never sees it)
     } else if (mod && !e.shiftKey && !e.altKey && /^Digit[1-9]$/.test(e.code)) {
       const n = Number(e.code.slice(5));
       activateIndex(n === 9 ? -1 : n - 1); // ⌘1…⌘8 jump to tab, ⌘9 = last tab

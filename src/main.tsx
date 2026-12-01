@@ -120,7 +120,7 @@ function toggleWordWrap() {
 
 /** Commands whose shortcut may arrive twice on Windows: as a menu accelerator and through the page's key handler
  *  (see keymap.ts). A repeat within 400 ms counts once. Other commands (e.g. Find Next held down) aren't limited. */
-const BOTH_PATHS = new Set(["new", "new_of_type"]);
+const BOTH_PATHS = new Set(["new", "new_of_type", "toggle_word_wrap"]);
 const lastRun = new Map<string, number>();
 function runMenu(id: string) {
   if (BOTH_PATHS.has(id)) {

@@ -2,6 +2,10 @@
 
 The main changes in each version, newest first.
 
+## 0.23.1 — 2026-12-01
+
+- ⌥Z now turns word wrap on and off on macOS keyboards where Option+Z types a character (such as Norwegian).
+
 ## 0.23.0 — 2026-12-01
 
 - **View → Word Wrap** (⌥Z / Alt+Z) turns line wrapping on or off for all text editors. Off, long lines continue to the right and the document scrolls sideways. Formatted Markdown always wraps.
